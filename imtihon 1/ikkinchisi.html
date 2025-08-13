@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Climb The Highest Peak</title>
+<style>
+
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body, html {
+    height: 100%;
+    background: #fff;
+    color: #222;
+  }
+
+
+  header {
+    position: relative;
+    height: 80vh;
+    background: url('images/tog1.jpg') no-repeat center/cover;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    z-index: 1;
+  }
+  
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+  }
+  header .content {
+    position: relative;
+    max-width: 600px;
+    text-align: left;
+  }
+  header h1 {
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  header p {
+    font-size: 1.2rem;
+    font-style: italic;
+    letter-spacing: 0.07em;
+  }
+
+  .hamburger {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    width: 30px;
+    height: 22px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hamburger div {
+    height: 4px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger.active div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .hamburger.active div:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    width: 250px;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 100px 20px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 9;
+  }
+  nav.active {
+    transform: translateX(0);
+  }
+  nav ul {
+    list-style: none;
+  }
+  nav ul li {
+    margin-bottom: 25px;
+  }
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav ul li a:hover {
+    color: #ddd;
+  }
+
+  /* Asosiy kontent qismi */
+  .main-content {
+    max-width: 1200px;
+    margin: 40px auto 40px auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .text-block {
+    flex: 1 1 400px;
+  }
+  .text-block small {
+    color: #999;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .text-block h2 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .text-block p {
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    max-width: 500px;
+  }
+  .btn-book {
+    padding: 10px 30px;
+    border-radius: 30px;
+    border: 2px solid #222;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+  .btn-book:hover {
+    background: #222;
+    color: white;
+  }
+
+
+  .image-block img {
+    width: 100%;
+    
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .main-content {
+      flex-direction: column;
+      margin-top: 20px;
+    }
+    .image-block, .text-block {
+      max-width: 100%;
+    }
+  }
+  @media (max-width: 900px) {
+  .main-content {
+    flex-direction: column;
+    margin-top: 20px;
+  }
+  .image-block, .text-block {
+    max-width: 100%;
+  }
+  .image-block img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin-top: 20px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+
+  <!-- Hamburger menyu -->
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- Navbar menyu -->
+  <nav id="navMenu" aria-label="Main navigation">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Tours</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header qismi -->
+  <header>
+    <div class="content">
+      <h1>Climb The Highest Peak</h1>
+      <p>Travel Tours That Excite The Senses</p>
+    </div>
+  </header>
+
+  <!-- Asosiy kontent -->
+  <section class="main-content" role="main">
+    <div class="text-block">
+      <small>Travel Your Way</small>
+      <h2>Elegent Forests Special Time</h2>
+      <p>
+        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.
+      </p>
+      <button class="btn-book">Book Now</button>
+    </div>
+    <div class="image-block">
+      <img src="images/ormon.jpg" alt="Elegant Forest" />
+    </div>
+  </section>
+
+<script>
+  // Hamburger menyuni ochish/yopish uchun kod
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  // Navbar ichidagi havolalarga bosilganda menyu yopilishi uchun
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+<div class="container">
+  <div class="content">
+    <p>Watch Our Showreel</p>
+    <h2>Take A Look At Our Tours We Offer Now</h2>
+    <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</p>
+    <button>Book Now</button>
+  </div>
+  <div class="green-box">
+    <h3>View What Mother Nature Has To Offer</h3>
+    <div class="play-button">&#9654;</div>
+  </div>
+</div>
+
+<style>
+  .container {
+    display: flex;
+    max-width: 1160px ;
+    margin: 0 auto;
+    position: relative;
+    background: #7d8673;
+    color: white;
+    font-family: sans-serif;
+  }
+  .content {
+    flex: 1;
+    padding: 100px;
+  }
+  .content p:first-child {
+    opacity: 0.7;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .content h2 {
+    margin: 0 0 15px 0;
+  }
+  .content button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .green-box {
+    background: #c8e0a6;
+    width: 200px;          /* kichikroq */
+    padding: 30px 70px;    /* kichikroq padding */
+    position: absolute;
+    top: 50%;
+    right: -60px;          /* widthning taxminan 50% tashqariga */
+    transform: translateY(-50%);
+    color: black;
+    text-align: center;
+    font-weight: bold;
+    box-sizing: border-box;
+    
+    
+  }
+  .play-button {
+    margin-top: 25px;
+    font-size: 26px;
+    cursor: pointer;
+    color: green;
+  }
+</style>
+<style>
+  .title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+    margin: 40px;
+    font-family: sans-serif;
+  }
+
+  .card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    width: 350px;
+    padding: 40px;
+    
+    color: white;
+    text-align: center;
+    font-family: sans-serif;
+  }
+
+  .card h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+
+  .card .subheading {
+    font-size: 14px;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+  }
+
+  .card .description {
+    font-size: 13px;
+    color: #f0f0f0;
+    margin-bottom: 20px;
+  }
+
+  .card button {
+  background-color: transparent; /* Orqa fonni olib tashlaydi */
+  color: white;                  /* Tugma matn rangi */
+  border: 1px solid white;       /* Faqat oq chegara */
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+  /* Card Colors */
+  .card.starter {
+    background-color: #b8c6a3;
+  }
+
+  .card.popular {
+    background-color: #626091;
+    min-height: 300px;
+  }
+
+  .card.luxury {
+    background-color: #3d6f4d;
+  }
+</style>
+
+<h2 class="title">Packaged Tours</h2>
+
+<div class="card-container">
+  <div class="card starter">
+    <h3>Starter</h3>
+    <p class="subheading">Watch Our Showreel</p>
+    <p class="description">
+      It is a long established fact that a reader will be distracted by the readable content of a page when looking at
+    </p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="card popular">
+    <h3>Popular</h3>
+    <p class="subheading">Watch Our Showreel</p>
+    <p class="description">
+      It is a long established fact that a reader will be distracted by the readable content of a page when looking at
+    </p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="card luxury">
+    <h3>Luxury</h3>
+    <p class="subheading">Watch Our Showreel</p>
+    <p class="description">
+      It is a long established fact that a reader will be distracted by the readable content of a page when looking at
+    </p>
+    <button>Book Now</button>
+  </div>
+</div>
+<div style="display: flex; max-width: 1100px; margin: 50px auto; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; font-family: Arial, sans-serif; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+  <div style="flex: 1; background: white; padding: 60px 50px; display: flex; flex-direction: column; justify-content: center; color: #222;">
+    <small style="font-size: 14px; color: #999; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 12px;">Travel Your Way</small>
+    <h2 style="font-weight: 700; font-size: 32px; margin: 0 0 28px;">What They Say</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #555; margin-bottom: 40px; position: relative; padding-left: 35px;">
+      <span style="position: absolute; font-size: 38px; color: #ccc; left: 20px; top: 0; user-select:none;">“</span>
+      It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.
+    </p>
+    <a href="#" style="width: fit-content; padding: 12px 28px; border: 1.5px solid #222; border-radius: 25px; font-size: 15px; font-weight: 700; color: #222; text-decoration: none; cursor: pointer; transition: background-color 0.3s, color 0.3s;">
+      Book Now
+    </a>
+  </div>
+  <div style="flex: 1;">
+    <img src="images/qiz.png" alt="Woman portrait" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+  </div>
+</div>
+<div style="max-width: 1220px; margin: 40px auto; background-color: #6f7a6b; padding: 40px 20px; font-family: Arial, sans-serif; color: #f1f1e6; text-align: center;">
+  <small style="font-size: 14px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7;">Travel Your Way</small>
+  <h2 style="font-weight: 700; font-size: 36px; margin: 10px 0 40px;">News &amp; Tips</h2>
+  <div style="display: flex; justify-content: space-around; gap: 40px; flex-wrap: wrap;">
+    <!-- Card 1 -->
+    <div style="background-color: #6f7a6b; max-width: 430px; text-align: left;">
+      <img src="images/kuz.png" alt="Forest path autumn" style="width: 100%; height: auto; border-radius: 4px; margin-bottom: 15px;">
+      <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #f1f1e6;">Story Here</h3>
+      <p style="font-size: 14px; line-height: 1.5; color: #ddd; margin-bottom: 20px;">
+        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters.
+      </p>
+      <a href="#" style="display: inline-block; padding: 8px 25px; border: 1px solid #f1f1e6; border-radius: 20px; font-size: 14px; color: #f1f1e6; text-decoration: none; cursor: pointer;">Read Now</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div style=" background-color: #6f7a6b; max-width: 430px; text-align: left;">
+      <img src="images/yol.png" alt="Forest path sunlight" style="width: 100%; height: auto; border-radius: 4px; margin-bottom: 15px;">
+      <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #f1f1e6;">Story Here</h3>
+      <p style="font-size: 14px; line-height: 1.5; color: #ddd; margin-bottom: 20px;">
+        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters.
+      </p>
+      <a href="#" style="display: inline-block; padding: 8px 25px; border: 1px solid #f1f1e6; border-radius: 20px; font-size: 14px; color: #f1f1e6; text-decoration: none; cursor: pointer;">Read Now</a>
+    </div>
+  </div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 20px auto; padding: 10px 0; font-family: sans-serif;">
+  
+  <!-- Chap blok: menyu va Book Now -->
+  <div style=" display: flex; align-items: center; gap: 25px;">
+    <a href="#" style="text-decoration: none; color: black; font-size: 14px;">Home</a>
+    <a href="#" style="text-decoration: none; color: black; font-size: 14px;">Packages</a>
+    <a href="#" style="text-decoration: none; color: black; font-size: 14px;">Tour Guides</a>
+    <a href="#" style="text-decoration: none; color: black; font-size: 14px; border: 1px solid #000; border-radius: 20px; padding: 5px 15px; font-weight: bold;">Book Now</a>
+  </div>
+
+  <!-- O‘ng blok: ijtimoiy tarmoqlar va logotip -->
+  <div style="display: flex; align-items: center; gap: 20px;">
+    
+    <!-- Social icons -->
+    <div style="display: flex; gap: 10px;">
+      <img src="https://cdn-icons-png.flaticon.com/24/733/733579.png" alt="Twitter" style="width: 20px; height: 20px;">
+      <img src="https://cdn-icons-png.flaticon.com/24/2111/2111463.png" alt="Instagram" style="width: 20px; height: 20px;">
+      <img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook" style="width: 20px; height: 20px;">
+    </div>
+
+    <!-- Logo -->
+    <div style="font-weight: bold; font-size: 22px;">Nature</div>
+  </div>
+
+</div>
+<div style="position: absolute; top: 0; left: 0; height:3490px; width: 70px;  background: #88844A; color: white; writing-mode: vertical-rl; font-weight: bold; font-size: 25px; padding-top: 20px; z-index: 1000;">
+  Nature Travel
+</div>
+<a href="index.html">boshi bolim</a>
+<a href="uchinchisi.html">uchinchisi bolim</a>
+
+
+
+</html>
